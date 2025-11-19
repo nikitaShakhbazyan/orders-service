@@ -1,0 +1,24 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Order {
+  orderId           String    @id @default(uuid())
+  amount            Decimal   @db.Decimal(15, 2)
+  currency          String    @db.VarChar(3)
+  customerId        String    @db.VarChar(255)
+  status            String    @default("pending")
+  exchangeRateToUsd Decimal?  @db.Decimal(15, 6)
+  rateSource        String?
+  amountUsd         Decimal?  @db.Decimal(15, 2)
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+  processedAt       DateTime?
+
+  @@map("orders")
+}
